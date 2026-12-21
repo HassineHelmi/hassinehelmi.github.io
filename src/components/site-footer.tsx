@@ -1,35 +1,24 @@
 'use client';
 
+import { ArrowUp } from 'lucide-react';
+import { GlassButton } from './liquid-glass/glass-button';
 import { useTranslation } from '../context/LanguageContext';
-import { contactInfo } from '../data/data';
-import { containerClass, focusClass } from './styles';
-
-const links = [
-  { label: 'Email', href: `mailto:${contactInfo.email}` },
-  { label: 'GitHub', href: contactInfo.github },
-  { label: 'LinkedIn', href: contactInfo.linkedin },
-];
+import { scrollToSection } from '../lib/scroll';
+import { containerClass } from './styles';
 
 export function SiteFooter() {
   const { t } = useTranslation();
 
   return (
-    <footer className="border-t border-border">
-      <div className={`${containerClass} flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between`}>
-        <p className="text-sm text-muted-foreground">{t('Footer.rights')}</p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className={`inline-flex h-11 cursor-pointer items-center text-sm text-foreground ${focusClass}`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+    <footer className="pb-28 lg:pb-10">
+      <div className={`${containerClass} flex flex-col gap-6 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between`}>
+        <div>
+          <p className="text-sm font-medium">{t('Footer.rights')}</p>
+          <p className="mt-1 font-serif text-lg text-muted-foreground italic">{t('Footer.built')}</p>
+        </div>
+        <GlassButton size="md" icon={<ArrowUp aria-hidden />} onClick={() => scrollToSection('home', 0)}>
+          {t('Footer.top')}
+        </GlassButton>
       </div>
     </footer>
   );

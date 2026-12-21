@@ -4,8 +4,8 @@
   "description": "Full Stack Developer from Monastir, Tunisia. Specialized in Java, JavaScript, React, Spring Boot, and modern web technologies.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F3EEE3",
-  "theme_color": "#111111",
+  "background_color": "#eef0f4",
+  "theme_color": "#eef0f4",
   "icons": [
     {
       "src": "/favicon.ico",

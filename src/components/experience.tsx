@@ -1,76 +1,128 @@
 'use client';
 
+import { useState } from 'react';
+import { Award, BriefcaseBusiness, Download, GraduationCap } from 'lucide-react';
+import { GlassButton } from './liquid-glass/glass-button';
+import { GlassCard } from './liquid-glass/glass-card';
+import { GlassTabs } from './liquid-glass/glass-tabs';
 import { useTranslation } from '../context/LanguageContext';
 import { getCertifications, getEducation, getExperiences } from '../data/data';
-import { SectionHeading } from './section-heading';
-import { containerClass, secondaryActionClass } from './styles';
+import { Chip, Orb, SectionHeader } from './ui';
+import { containerClass, resumePath } from './styles';
 
-const resumePath = (language: string) =>
-  language === 'fr' ? '/ResumeHassineHelmiFR.pdf' : '/ResumeHassineHelmiEN.pdf';
+type Pane = 'work' | 'education' | 'certs';
 
 export function Experience() {
   const { t, language } = useTranslation();
+  const [pane, setPane] = useState<Pane>('work');
   const experiences = getExperiences(t);
   const education = getEducation(t);
   const certifications = getCertifications(t);
 
   return (
-    <section id="experience" className="scroll-mt-20 border-t border-border py-20 sm:py-28">
+    <section id="experience" className="relative isolate overflow-hidden py-24 sm:py-32">
+      <div aria-hidden className="ghost-word absolute bottom-0 -left-4 -z-10 text-[24vw]">
+        PATH
+      </div>
+      <Orb color={4} className="-z-10 top-[10%] right-[-15%] size-[44rem]" />
+      <Orb color={2} className="-z-10 bottom-[5%] left-[-12%] size-[40rem]" />
+
       <div className={containerClass}>
-        <SectionHeading title={t('Experience.title')} summary={t('Experience.subtitle')} />
+        <SectionHeader
+          index="03"
+          eyebrow={t('Experience.eyebrow')}
+          title={t('Experience.title')}
+          summary={t('Experience.subtitle')}
+        />
 
-        <ol className="mt-10 border-t border-border">
-          {experiences.map((item) => (
-            <li key={`${item.company}-${item.period}`} className="grid gap-3 border-b border-border py-8 sm:grid-cols-12 sm:gap-8">
-              <p className="text-sm text-muted-foreground sm:col-span-3">{item.period}</p>
-              <div className="sm:col-span-9">
-                <h3 className="font-heading text-2xl tracking-[-0.03em] text-foreground">{item.title}</h3>
-                <p className="mt-1 text-sm text-foreground">{item.company}</p>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-                <p className="mt-4 text-xs tracking-[0.14em] text-muted-foreground uppercase">
-                  {item.technologies.join('  ·  ')}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-16 grid gap-14 lg:grid-cols-2">
-          <div>
-            <h3 className="font-heading text-2xl tracking-[-0.03em]">{t('Education.title')}</h3>
-            <ul className="mt-6 space-y-8">
-              {education.map((item) => (
-                <li key={item.degree}>
-                  <p className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{item.period}</p>
-                  <p className="mt-2 font-heading text-xl tracking-[-0.03em]">{item.degree}</p>
-                  <p className="mt-1 text-sm text-foreground">{item.institution}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-heading text-2xl tracking-[-0.03em]">{t('Certifications.title')}</h3>
-            <ul className="mt-6 space-y-8">
-              {certifications.map((item) => (
-                <li key={item.title}>
-                  <p className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{item.date}</p>
-                  <p className="mt-2 font-heading text-xl tracking-[-0.03em]">{item.title}</p>
-                  <p className="mt-1 text-sm text-foreground">
-                    {item.issuer}
-                    {item.credentialId ? `  ·  ${item.credentialId}` : ''}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
+          <GlassTabs<Pane>
+            aria-label={t('Experience.title')}
+            size="lg"
+            value={pane}
+            onValueChange={setPane}
+            options={[
+              { value: 'work', label: t('Experience.tabs.work'), icon: <BriefcaseBusiness aria-hidden /> },
+              { value: 'education', label: t('Experience.tabs.education'), icon: <GraduationCap aria-hidden /> },
+              { value: 'certs', label: t('Experience.tabs.certs'), icon: <Award aria-hidden /> },
+            ]}
+            className="max-w-full overflow-x-auto"
+          />
+          <GlassButton asChild size="lg" icon={<Download aria-hidden />}>
+            <a href={resumePath(language)} download>
+              {t('Resume.downloadButton')}
+            </a>
+          </GlassButton>
         </div>
 
-        <div className="mt-12">
-          <a href={resumePath(language)} download className={secondaryActionClass}>
-            {t('Resume.downloadButton')}
-          </a>
+        <div className="mt-10">
+          {pane === 'work' ? (
+            <ol className="relative grid gap-4">
+              <span aria-hidden className="absolute top-8 bottom-8 left-[27px] hidden w-px bg-gradient-to-b from-accent via-border to-transparent md:block" />
+              {experiences.map((item, index) => (
+                <li key={`${item.company}-${item.period}`} className="relative md:pl-20">
+                  <span
+                    aria-hidden
+                    className={`absolute top-9 left-[20px] hidden size-[15px] rounded-full border-[3px] border-background md:block ${index === 0 ? 'bg-accent' : 'bg-subtle-foreground'}`}
+                  />
+                  <GlassCard blur={8} tint={0.55} className="grid gap-4 rounded-[28px] p-7 sm:p-8 md:grid-cols-12 md:gap-8">
+                    <div className="md:col-span-4">
+                      <p className="font-mono text-[11px] tracking-[0.2em] uppercase opacity-60">{item.period}</p>
+                      <p className="mt-3 text-sm font-medium opacity-80">{item.company}</p>
+                    </div>
+                    <div className="md:col-span-8">
+                      <h3 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">{item.title}</h3>
+                      <p className="mt-3 text-[15px] leading-relaxed opacity-75">{item.description}</p>
+                      <div className="mt-5 flex flex-wrap gap-1.5">
+                        {item.technologies.map((tech) => (
+                          <Chip key={tech}>{tech}</Chip>
+                        ))}
+                      </div>
+                    </div>
+                  </GlassCard>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+
+          {pane === 'education' ? (
+            <ul className="grid gap-4 md:grid-cols-2">
+              {education.map((item) => (
+                <li key={item.degree}>
+                  <GlassCard blur={8} tint={0.55} className="flex h-full flex-col rounded-[32px] p-8">
+                    <GraduationCap className="size-7 text-accent-text" aria-hidden />
+                    <p className="mt-8 font-mono text-[11px] tracking-[0.2em] uppercase opacity-60">{item.period}</p>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">{item.degree}</h3>
+                    <p className="mt-2 font-serif text-xl italic opacity-80">{item.institution}</p>
+                    <p className="mt-4 text-[15px] leading-relaxed opacity-70">{item.description}</p>
+                  </GlassCard>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {pane === 'certs' ? (
+            <ul className="grid gap-4 md:grid-cols-2">
+              {certifications.map((item) => (
+                <li key={item.title}>
+                  <GlassCard blur={8} tint={0.55} className="flex h-full flex-col rounded-[32px] p-8">
+                    <div className="flex items-center justify-between">
+                      <Award className="size-7 text-accent-text" aria-hidden />
+                      {item.credentialId ? (
+                        <span className="rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.1em] text-white">
+                          {item.credentialId}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-8 font-mono text-[11px] tracking-[0.2em] uppercase opacity-60">
+                      {item.issuer} · {item.date}
+                    </p>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h3>
+                  </GlassCard>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </div>
     </section>

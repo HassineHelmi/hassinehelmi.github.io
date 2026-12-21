@@ -9,7 +9,7 @@ export const JsonLd = () => {
       "https://github.com/HassineHelmi",
       "https://linkedin.com/in/hassine-helmi"
     ],
-    image: "https://hassinehelmi.github.io/profilepicture.jpg",
+    image: "https://hassinehelmi.github.io/img/portrait-1080.webp",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Monastir",

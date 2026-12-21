@@ -10,10 +10,9 @@
     "skip": "Aller au contenu",
     "primary": "Principale",
     "language": "Langue",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
     "toDark": "Passer au thème sombre",
-    "toLight": "Passer au thème clair"
+    "toLight": "Passer au thème clair",
+    "controls": "Réglages du site"
   },
   "Hero": {
     "title": "Développeur Full-Stack",
@@ -25,17 +24,18 @@
     "status": "Statut",
     "statusValue": "Disponible",
     "downloadCv": "Télécharger le CV",
-    "viewProjects": "Voir les projets"
+    "viewProjects": "Voir les projets",
+    "greeting": "Salut, je suis"
   },
   "About": {
     "title": "À Propos",
     "subtitle": "Voici un petit aperçu de mon parcours dans la tech.",
     "bio": "Je suis un Développeur Full-Stack de Tunisie, diplômé en Informatique . J'ai de l'expérience dans la création d'applications full-stack, la conception de solutions évolutives et la collaboration en équipe. J'aime créer des composants UI élégants et résoudre des problèmes complexes avec un code efficace.",
-    "location": "Monastir, Tunisie"
+    "location": "Monastir, Tunisie",
+    "eyebrow": "À propos"
   },
   "Skills": {
     "title": "Mes Compétences",
-    "subtitle": "Technologies avec lesquelles je travaille",
     "categories": {
       "programming": "Langages de Programmation",
       "frontend": "Frontend",
@@ -97,7 +97,8 @@
           "Traitement du Langage Naturel"
         ]
       }
-    ]
+    ],
+    "eyebrow": "Ce que je fais"
   },
   "Experience": {
     "title": "Expérience",
@@ -127,10 +128,15 @@
         "period": "2023",
         "description": "Création d'une solution IoT innovante comprenant la reconnaissance faciale, la reconnaissance vocale et des capacités de suivi de santé."
       }
-    ]
+    ],
+    "eyebrow": "Parcours",
+    "tabs": {
+      "work": "Expérience",
+      "education": "Formation",
+      "certs": "Certifications"
+    }
   },
   "Education": {
-    "title": "Éducation",
     "items": [
       {
         "degree": "Diplôme d'Ingénieur Logiciel",
@@ -147,7 +153,6 @@
     ]
   },
   "Certifications": {
-    "title": "Certifications",
     "items": [
       {
         "title": "Microsoft Certified : Azure Fundamentals",
@@ -162,58 +167,72 @@
     ]
   },
   "Projects": {
-    "title": "Projets Vedettes",
-    "subtitle": "Quelques-uns de mes travaux récents",
-    "viewDemo": "Voir la démo",
+    "title": "Projets phares",
+    "subtitle": "Quelques travaux récents",
+    "eyebrow": "Travaux choisis",
     "sourceCode": "Code source",
-    "keyFeatures": "Fonctionnalités Clés",
-    "technologies": "Technologies Utilisées",
+    "labels": {
+      "type": "Type",
+      "role": "Rôle",
+      "context": "Contexte",
+      "built": "Ce que j'ai réalisé",
+      "stack": "Stack",
+      "expand": "Voir la capture complète"
+    },
     "items": [
       {
         "title": "Iron-ERP",
-        "description": "Un système ERP entièrement personnalisé pour une entreprise du secteur textile, axé sur la chaîne d'approvisionnement, les achats et la traçabilité des stocks avec des API évolutives et des flux de données optimisés.",
-        "features": [
-          "APIs REST évolutives pour les produits, fournisseurs et bons de commande",
-          "Gestion des stocks de bout en bout avec suivi en entrepôt",
-          "Intégration de scanner de codes-barres pour la traçabilité par rouleau",
-          "Optimisation des performances de la base de données et refonte du code hérité"
+        "type": "ERP d'entreprise",
+        "role": "Développeur full-stack",
+        "summary": "Un **ERP** sur mesure pour une entreprise textile, centré sur la **chaîne d'approvisionnement**, les **achats** et la **traçabilité des stocks** au rouleau près.",
+        "highlights": [
+          "**API REST** évolutives pour les produits, fournisseurs et **bons de commande**",
+          "**Gestion des stocks** de bout en bout avec **suivi des entrepôts**",
+          "**Lecture de codes-barres** pour tracer chaque rouleau de tissu",
+          "**Optimisation de la base de données** et refonte du **code existant**"
         ]
       },
       {
         "title": "Talent Cloud",
-        "description": "Une plateforme de recrutement full-stack complète offrant un matching avancé de candidats, une communication en temps réel et des systèmes d'authentification intégrés.",
-        "features": [
-          "Matching basé sur l'IA",
-          "Messagerie en temps réel",
-          "Filtrage avancé",
-          "Déploiement Cloud"
+        "type": "Plateforme de recrutement",
+        "role": "Développeur full-stack",
+        "context": "Tekboot Solutions · 2025",
+        "summary": "Une **plateforme de recrutement** full-stack qui rapproche candidats et offres grâce à l'**analyse de CV par IA** et un **moteur de recommandation**.",
+        "highlights": [
+          "**Matching par IA** entre candidats et offres",
+          "**Messagerie en temps réel** entre recruteurs et candidats",
+          "**Filtres avancés** pour rechercher les profils",
+          "Authentification **Keycloak** et déploiement sur **AWS**"
         ]
       },
       {
         "title": "Deal Hub",
-        "description": "Application marketplace multiplateforme permettant des expériences d'achat et de vente fluides avec des notifications en temps réel et une intégration de paiement sécurisée.",
-        "features": [
-          "Compatibilité multiplateforme",
-          "Notifications en temps réel",
-          "Paiements sécurisés",
-          "Authentification utilisateur"
+        "type": "Marketplace mobile",
+        "role": "Développeur mobile",
+        "summary": "Une application de **marketplace multiplateforme** pour acheter et vendre, avec **notifications en temps réel** et **paiements sécurisés**.",
+        "highlights": [
+          "Une seule base de code **React Native** pour **iOS et Android**",
+          "Authentification et données en temps réel avec **Firebase**",
+          "Intégration **Stripe** pour des paiements sécurisés",
+          "**Notifications en temps réel** sur les offres et messages"
         ]
       },
       {
         "title": "Bankerize UI Toolkit",
-        "description": "Bibliothèque de composants complète construite avec des pratiques de développement modernes, offrant des composants réutilisables et des directives de Design System.",
-        "features": [
-          "Composants réutilisables",
-          "Design system",
-          "Documentation",
-          "Suite de tests"
+        "type": "Design system",
+        "role": "Développeur frontend",
+        "context": "Proxym IT · 2024",
+        "summary": "Une **bibliothèque de composants** et un **design system** pour des interfaces bancaires, organisés dans un **monorepo NX**.",
+        "highlights": [
+          "Composants **React** réutilisables stylés avec **Tailwind CSS**",
+          "Règles et tokens partagés du **design system**",
+          "**Documentation** des composants dans **Storybook**",
+          "Une **suite de tests** couvrant les composants"
         ]
       }
     ]
   },
   "Resume": {
-    "title": "Mon CV",
-    "subtitle": "Consultez mon CV complet pour plus de détails sur mon expérience et mes compétences.",
     "downloadButton": "Télécharger le CV"
   },
   "Contact": {
@@ -226,26 +245,17 @@
       "linkedin": "LinkedIn",
       "github": "GitHub"
     },
-    "form": {
-      "nameLabel": "Votre Nom",
-      "namePlaceholder": "Jean Dupont",
-      "emailLabel": "Votre Email",
-      "emailPlaceholder": "jean@exemple.com",
-      "messageLabel": "Message",
-      "messagePlaceholder": "Parlez-moi de votre projet...",
-      "sendButton": "Envoyer le Message",
-      "sending": "Envoi en cours..."
-    },
-    "errors": {
-      "nameRequired": "Le nom est requis",
-      "emailRequired": "L'email est requis",
-      "emailInvalid": "L'email est invalide",
-      "messageRequired": "Le message est requis"
-    },
-    "success": "Message envoyé avec succès !",
-    "error": "Échec de l'envoi du message. Veuillez réessayer plus tard."
+    "eyebrow": "Contact",
+    "copy": "Copier l'email",
+    "copied": "Copié !",
+    "slide": "Glissez pour dire bonjour",
+    "opening": "Ouverture",
+    "opened": "Bonjour 👋",
+    "or": "ou retrouvez-moi sur"
   },
   "Footer": {
-    "rights": "© 2026 Helmi Hassine. Tous droits réservés."
+    "rights": "© 2026 Helmi Hassine. Tous droits réservés.",
+    "built": "Conçu et développé en verre liquide.",
+    "top": "Haut de page"
   }
 }

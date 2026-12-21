@@ -8,11 +8,17 @@ export interface Experience {
 
 export interface Project {
   title: string;
-  description: string;
+  type: string;
+  role: string;
+  context?: string;
+  /** Copy with **keywords** marked for highlighting. */
+  summary: string;
+  highlights: string[];
   technologies: string[];
-  features: string[];
   github?: string;
   screenshot?: string;
+  /** Short name shown in the window chrome above the screenshot. */
+  slug: string;
 }
 
 export interface Certification {
@@ -117,41 +123,38 @@ export const getExperiences = (t: Translate): Experience[] => {
 };
 
 export const getProjects = (t: Translate): Project[] => {
-  const items = t('Projects.items') as Array<{
-    title: string;
-    description: string;
-    features: string[];
-  }>;
+  const items = t('Projects.items') as Array<
+    Pick<Project, 'title' | 'type' | 'role' | 'context' | 'summary' | 'highlights'>
+  >;
 
-  const details: Array<Pick<Project, 'technologies' | 'github' | 'screenshot'>> = [
+  const details: Array<Pick<Project, 'technologies' | 'github' | 'screenshot' | 'slug'>> = [
     {
-      technologies: ['Node.js', 'NestJS', 'PostgreSQL', 'Prisma', 'React', 'TypeScript'],
+      slug: 'iron-erp',
+      technologies: ['NestJS', 'Node.js', 'Prisma', 'PostgreSQL', 'React', 'TypeScript'],
       github: contactInfo.github,
-      screenshot: '/ironERP.png',
+      screenshot: '/img/iron-erp.webp',
     },
     {
+      slug: 'talent-cloud',
       technologies: ['Next.js', 'Spring Boot', 'Keycloak', 'AWS', 'PostgreSQL', 'TypeScript'],
       github: contactInfo.github,
-      screenshot: '/talent-cloud.png',
+      screenshot: '/img/talent-cloud.webp',
     },
     {
-      technologies: ['React Native', 'Firebase', 'JavaScript', 'Stripe'],
+      slug: 'deal-hub',
+      technologies: ['React Native', 'Firebase', 'Stripe', 'JavaScript'],
       github: contactInfo.github,
-      screenshot: '/dealhub.png',
+      screenshot: '/img/deal-hub.webp',
     },
     {
+      slug: 'bankerize-ui',
       technologies: ['React', 'Tailwind CSS', 'Storybook', 'NX', 'TypeScript'],
       github: contactInfo.github,
-      screenshot: '/bankerize-ui-toolkit.png',
+      screenshot: '/img/bankerize-ui.webp',
     },
   ];
 
-  return items.map((item, index) => ({
-    title: item.title,
-    description: item.description,
-    features: item.features,
-    ...details[index],
-  }));
+  return items.map((item, index) => ({ ...item, ...details[index] }));
 };
 
 export const getEducation = (t: Translate): EducationItem[] =>
