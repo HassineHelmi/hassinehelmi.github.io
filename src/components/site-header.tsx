@@ -1,157 +1,176 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { BriefcaseBusiness, Layers, Mail, Moon, Route, Sun, UserRound } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { GlassButton } from './liquid-glass/glass-button';
+import { GlassTabs } from './liquid-glass/glass-tabs';
 import { useTranslation } from '../context/LanguageContext';
 import { scrollToSection } from '../lib/scroll';
-import { containerClass, focusClass } from './styles';
+import { GlassBar, barItemClass } from './ui';
+import { focusClass } from './styles';
 
 const NAV = [
-  { id: 'work', key: 'Navigation.work' },
-  { id: 'services', key: 'Navigation.services' },
-  { id: 'experience', key: 'Navigation.experience' },
-  { id: 'about', key: 'Navigation.about' },
-  { id: 'contact', key: 'Navigation.contact' },
+  { id: 'work', key: 'Navigation.work', icon: BriefcaseBusiness },
+  { id: 'services', key: 'Navigation.services', icon: Layers },
+  { id: 'experience', key: 'Navigation.experience', icon: Route },
+  { id: 'about', key: 'Navigation.about', icon: UserRound },
+  { id: 'contact', key: 'Navigation.contact', icon: Mail },
 ] as const;
+
+type SectionId = (typeof NAV)[number]['id'];
+
+/** The page-turn wave is a large module: fetched the first time it may be needed, not with the page. */
+const loadSweep = () => import('./liquid-glass/glass-sweep');
+
+/** Which section sits across the middle of the screen. Measured at most once a frame. */
+function useActiveSection() {
+  const [active, setActive] = useState<SectionId | null>(null);
+
+  useEffect(() => {
+    const nodes = NAV.map((item) => document.getElementById(item.id)).filter((n): n is HTMLElement => n !== null);
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.45;
+      let current: SectionId | null = null;
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top <= line) current = node.id as SectionId;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  return active;
+}
 
 export function SiteHeader() {
   const { t, language, setLanguage } = useTranslation();
   const { resolvedTheme, setTheme } = useTheme();
-  const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [active, setActive] = useState('');
+  const active = useActiveSection();
 
   useEffect(() => setMounted(true), []);
 
-  useEffect(() => {
-    const nodes = NAV.map((item) => document.getElementById(item.id)).filter(
-      (node): node is HTMLElement => node !== null,
-    );
-    if (nodes.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id);
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: [0.15, 0.4] },
-    );
-
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  const go = (id: string) => {
-    setOpen(false);
-    scrollToSection(id, 72);
-  };
-
   const isDark = mounted && resolvedTheme === 'dark';
 
-  const linkClass = (id: string) =>
-    `inline-flex h-11 cursor-pointer items-center text-sm transition-colors duration-200 ${focusClass} ${
-      active === id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-    }`;
+  const toggleTheme = async (event: MouseEvent<HTMLButtonElement>) => {
+    const control = event.currentTarget;
+    const next = isDark ? 'light' : 'dark';
+    const apply = () => {
+      // Flip the class at once so the page is turned inside the sweep's view transition.
+      document.documentElement.classList.toggle('dark', next === 'dark');
+      document.documentElement.style.colorScheme = next;
+      setTheme(next);
+    };
+    try {
+      const { sweepFrom, sweepPage } = await loadSweep();
+      if (sweepPage({ ...sweepFrom(control, 'center'), work: Promise.resolve(), change: apply })) return;
+    } catch {
+      // No wave (offline chunk, old browser): just switch.
+    }
+    apply();
+  };
+
+  const go = (id: string) => scrollToSection(id, 96);
+
+  const tabs = NAV.map((item) => ({
+    value: item.id,
+    label: t(item.key) as string,
+    icon: <item.icon aria-hidden />,
+  }));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <>
       <a
         href="#main"
-        className={`absolute left-4 top-3 z-50 -translate-y-24 bg-background px-4 py-2 text-sm text-foreground focus:translate-y-0 ${focusClass}`}
+        className={`fixed top-3 left-4 z-[60] -translate-y-24 rounded-full bg-background px-4 py-2 text-sm text-foreground focus:translate-y-0 ${focusClass}`}
       >
         {t('A11y.skip')}
       </a>
 
-      <div className={`${containerClass} flex h-16 items-center justify-between gap-4`}>
-        <button
-          type="button"
-          onClick={() => go('home')}
-          className={`cursor-pointer font-heading text-lg tracking-[-0.04em] ${focusClass}`}
-        >
-          Helmi.dev
-        </button>
-
-        <nav aria-label={t('A11y.primary')} className="hidden items-center gap-6 lg:flex">
-          {NAV.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => go(item.id)}
-              className={linkClass(item.id)}
-              aria-current={active === item.id ? 'true' : undefined}
-            >
-              {t(item.key)}
-            </button>
-          ))}
-        </nav>
-
-        <div className="flex items-center">
-          <div className="flex items-center" role="group" aria-label={t('A11y.language')}>
-            {(['en', 'fr'] as const).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLanguage(code)}
-                aria-pressed={language === code}
-                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center text-xs tracking-[0.14em] transition-colors duration-200 ${focusClass} ${
-                  language === code ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-                }`}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-4 sm:px-6">
+          <div className="pointer-events-auto">
+            <GlassButton asChild size="lg" className="w-12 px-0 font-semibold tracking-[-0.04em]">
+              <a
+                href="#home"
+                aria-label="Helmi Hassine — home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('home');
+                }}
               >
-                {code.toUpperCase()}
-              </button>
-            ))}
+                HH
+              </a>
+            </GlassButton>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            aria-label={isDark ? t('A11y.toLight') : t('A11y.toDark')}
-            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center text-foreground ${focusClass}`}
-          >
-            {isDark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
-          </button>
+          <nav aria-label={t('A11y.primary')} className="pointer-events-auto hidden lg:block">
+            <GlassBar>
+              <GlassTabs
+                aria-label={t('A11y.primary')}
+                size="lg"
+                value={active}
+                onValueChange={go}
+                options={tabs}
+                className="!bg-transparent !p-0"
+                highlightClassName="bg-white/90 dark:bg-white/20"
+              />
+            </GlassBar>
+          </nav>
 
-          <button
-            type="button"
-            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center lg:hidden ${focusClass}`}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-            <span className="sr-only">{open ? t('A11y.closeMenu') : t('A11y.openMenu')}</span>
-          </button>
+          <div className="pointer-events-auto" role="group" aria-label={t('A11y.controls')}>
+            <GlassBar className="flex items-center gap-0.5">
+              <button
+                type="button"
+                onClick={() => setLanguage(language === 'en' ? 'fr' : 'en')}
+                aria-label={`${t('A11y.language')}: ${language === 'en' ? 'Français' : 'English'}`}
+                className={`${barItemClass} font-mono text-xs tracking-[0.14em]`}
+              >
+                {language === 'en' ? 'FR' : 'EN'}
+              </button>
+              <span aria-hidden className="h-4 w-px bg-current opacity-15" />
+              <button
+                type="button"
+                onPointerEnter={loadSweep}
+                onFocus={loadSweep}
+                onClick={toggleTheme}
+                aria-label={isDark ? t('A11y.toLight') : t('A11y.toDark')}
+                className={`${barItemClass} px-0`}
+              >
+                {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+              </button>
+            </GlassBar>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {open ? (
-        <nav id="mobile-nav" aria-label={t('A11y.primary')} className="border-t border-border lg:hidden">
-          <div className={`${containerClass} flex flex-col py-3`}>
-            {NAV.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => go(item.id)}
-                className={`h-12 cursor-pointer text-left font-heading text-2xl tracking-[-0.03em] ${focusClass}`}
-              >
-                {t(item.key)}
-              </button>
-            ))}
-          </div>
-        </nav>
-      ) : null}
-    </header>
+      {/* Phones and tablets: a dock at the bottom, icons only. */}
+      <nav aria-label={t('A11y.primary')} className="fixed inset-x-0 bottom-4 z-50 flex justify-center lg:hidden">
+        <GlassBar>
+          <GlassTabs
+            aria-label={t('A11y.primary')}
+            size="lg"
+            value={active}
+            onValueChange={go}
+            options={tabs.map((tab) => ({ value: tab.value, label: '', icon: tab.icon, 'aria-label': tab.label }))}
+            className="!bg-transparent !p-0"
+            highlightClassName="bg-white/90 dark:bg-white/20"
+          />
+        </GlassBar>
+      </nav>
+    </>
   );
 }

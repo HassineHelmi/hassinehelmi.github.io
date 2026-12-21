@@ -1,19 +1,30 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Space_Grotesk } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { ThemeProvider } from './providers/theme-provider';
 import './globals.css';
 import { LanguageProvider } from '../context/LanguageContext';
 import { JsonLd } from '../components/JsonLd';
 
-const archivo = Archivo({
+const geist = Geist({
   subsets: ['latin'],
-  variable: '--font-archivo',
+  variable: '--font-geist',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
+// Small labels only: not worth a preload.
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-space',
+  variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false,
+});
+
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  // Every serif on the page is italic.
+  style: 'italic',
+  variable: '--font-instrument',
   display: 'swap',
 });
 
@@ -22,8 +33,8 @@ const META_DESCRIPTION =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F3EEE3' },
-    { media: '(prefers-color-scheme: dark)', color: '#111111' },
+    { media: '(prefers-color-scheme: light)', color: '#eef0f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#07070a' },
   ],
 };
 
@@ -58,9 +69,9 @@ export const metadata: Metadata = {
     siteName: 'Hassine Helmi Portfolio',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/og-image.jpg',
+        width: 1024,
+        height: 1024,
         alt: 'Hassine Helmi - Full Stack Developer',
       },
     ],
@@ -71,7 +82,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Hassine Helmi - Full Stack Developer',
     description: META_DESCRIPTION,
-    images: ['/og-image.png'],
+    images: ['/og-image.jpg'],
   },
   robots: {
     index: true,
@@ -92,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
       <body className="antialiased" suppressHydrationWarning>
         <JsonLd />
         <LanguageProvider>

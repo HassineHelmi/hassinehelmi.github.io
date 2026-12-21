@@ -19,6 +19,8 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       ".cursor/**",
+      // Vendored Liquid Glass UI (copied verbatim, MIT): not linted with our rules.
+      "src/components/liquid-glass/**",
     ],
   },
 ];

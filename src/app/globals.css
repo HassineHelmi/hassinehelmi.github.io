@@ -4,60 +4,66 @@
 
 :root {
   color-scheme: light;
-  --background: #f3eee3;
-  --foreground: #111111;
-  --primary: #111111;
-  --on-primary: #f3eee3;
-  --accent: #d9541e;
-  --accent-hover: #b94314;
-  --accent-text: #d9541e;
-  --on-accent: #111111;
-  --muted: #1111110d;
-  --muted-foreground: #111111b3;
-  --border: #11111126;
-  --card: #f3eee3;
-  --ring: #111111;
+  --background: #eef0f4;
+  --foreground: #0b0b0f;
+  --muted-foreground: #0b0b0f99;
+  --subtle-foreground: #0b0b0f66;
+  --border: #0b0b0f14;
+  --accent: #ff5a1f;
+  --accent-text: #e2470f;
+  --ring: #0b0b0f;
+
+  /* The colour field the glass bends. Radial gradients only: the glass reads
+     colours, gradients, images and text, but not CSS filters. */
+  --orb-1: #ff6a2b;
+  --orb-2: #ff3d8b;
+  --orb-3: #7c5cff;
+  --orb-4: #19b7ff;
+  --orb-5: #2ee6a6;
+  --orb-strength: 0.75;
+  --grid-line: #0b0b0f0d;
+  --ghost: #0b0b0f0f;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #111111;
-  --foreground: #f3eee3;
-  --primary: #f3eee3;
-  --on-primary: #111111;
-  --accent: #d9541e;
-  --accent-hover: #ed6b32;
-  --accent-text: #ed6b32;
-  --on-accent: #111111;
-  --muted: #f3eee30d;
-  --muted-foreground: #f3eee3b3;
-  --border: #f3eee326;
-  --card: #191919;
-  --ring: #f3eee3;
+  --background: #07070a;
+  --foreground: #f4f4f7;
+  --muted-foreground: #f4f4f7a3;
+  --subtle-foreground: #f4f4f766;
+  --border: #f4f4f714;
+  --accent: #ff6a2b;
+  --accent-text: #ff7d45;
+  --ring: #f4f4f7;
+
+  --orb-1: #ff5a1f;
+  --orb-2: #e8287a;
+  --orb-3: #6a45ff;
+  --orb-4: #0b8fe0;
+  --orb-5: #14b886;
+  --orb-strength: 0.7;
+  --grid-line: #f4f4f70b;
+  --ghost: #f4f4f70d;
 }
 
 @theme inline {
-  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-on-primary: var(--on-primary);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-text: var(--accent-text);
-  --color-on-accent: var(--on-accent);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
   --color-border: var(--border);
-  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-ring: var(--ring);
 }
 
 html {
   background: var(--background);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   scrollbar-color: var(--border) transparent;
 }
 
@@ -66,16 +72,102 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--on-accent);
+  color: #fff;
+}
+
+/* ── Colour orbs ─────────────────────────────────────────────── */
+.orb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: var(--orb-strength);
+  background: radial-gradient(closest-side, var(--c), transparent);
+}
+
+/* A faint grid on the page: lines the glass visibly bends. */
+.grid-field {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Giant outlined words behind sections: text the glass bends as it passes over. */
+.ghost-word {
+  pointer-events: none;
+  user-select: none;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--ghost);
+}
+
+.text-gradient {
+  background-image: linear-gradient(100deg, var(--orb-1), var(--orb-2) 35%, var(--orb-3) 70%, var(--orb-4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Motion ──────────────────────────────────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal="in"] {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* A ring that grows out of the dot and fades: transform and opacity only, no repaint. */
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.live-dot {
+  position: relative;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
   }
 
   *,

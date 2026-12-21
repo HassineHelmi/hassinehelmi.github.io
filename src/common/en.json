@@ -10,10 +10,9 @@
     "skip": "Skip to content",
     "primary": "Primary",
     "language": "Language",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
     "toDark": "Switch to dark theme",
-    "toLight": "Switch to light theme"
+    "toLight": "Switch to light theme",
+    "controls": "Site settings"
   },
   "Hero": {
     "title": "Full-Stack Developer",
@@ -25,17 +24,18 @@
     "status": "Status",
     "statusValue": "Available",
     "downloadCv": "Download CV",
-    "viewProjects": "View work"
+    "viewProjects": "View work",
+    "greeting": "Hi, I'm"
   },
   "About": {
     "title": "About Me",
     "subtitle": "Here's a little bit about me and my journey in tech.",
     "bio": "I am a Full-Stack Developer from Tunisia, with a Computer Science degree . I have experience building full-stack applications, architecting scalable solutions, and collaborating with teams. I enjoy creating elegant UI components and solving complex problems with efficient code.",
-    "location": "Monastir, Tunisia"
+    "location": "Monastir, Tunisia",
+    "eyebrow": "About"
   },
   "Skills": {
     "title": "My Skills",
-    "subtitle": "Technologies I work with",
     "categories": {
       "programming": "Programming Languages",
       "frontend": "Frontend",
@@ -97,7 +97,8 @@
           "Natural Language Processing"
         ]
       }
-    ]
+    ],
+    "eyebrow": "What I do"
   },
   "Experience": {
     "title": "Experience",
@@ -127,10 +128,15 @@
         "period": "2023",
         "description": "Created an innovative IoT solution featuring face recognition, voice recognition, and health monitoring capabilities."
       }
-    ]
+    ],
+    "eyebrow": "Journey",
+    "tabs": {
+      "work": "Work",
+      "education": "Education",
+      "certs": "Certifications"
+    }
   },
   "Education": {
-    "title": "Education",
     "items": [
       {
         "degree": "Software Engineering Degree",
@@ -147,7 +153,6 @@
     ]
   },
   "Certifications": {
-    "title": "Certifications",
     "items": [
       {
         "title": "Microsoft Certified: Azure Fundamentals",
@@ -164,56 +169,70 @@
   "Projects": {
     "title": "Featured Projects",
     "subtitle": "Some of my recent work",
-    "viewDemo": "View Demo",
-    "sourceCode": "Source Code",
-    "keyFeatures": "Key Features",
-    "technologies": "Technologies Used",
+    "eyebrow": "Selected work",
+    "sourceCode": "Source code",
+    "labels": {
+      "type": "Type",
+      "role": "Role",
+      "context": "Context",
+      "built": "What I built",
+      "stack": "Stack",
+      "expand": "View full screenshot"
+    },
     "items": [
       {
         "title": "Iron-ERP",
-        "description": "A fully customized ERP system for a textile-sector company, focused on supply chain, purchasing, and inventory traceability with scalable APIs and optimized data workflows.",
-        "features": [
-          "Scalable REST APIs for products, suppliers, and purchase orders",
-          "End-to-end inventory management with warehouse tracking",
-          "Barcode scanner integration for roll-level traceability",
-          "Database performance optimization and legacy code refactoring"
+        "type": "Enterprise ERP",
+        "role": "Full-stack developer",
+        "summary": "A custom **ERP** for a textile company, built around **supply chain**, **purchasing** and roll-level **inventory traceability**.",
+        "highlights": [
+          "Scalable **REST APIs** for products, suppliers and **purchase orders**",
+          "End-to-end **inventory management** with **warehouse tracking**",
+          "**Barcode scanning** to trace every fabric roll",
+          "**Database optimisation** and refactoring of **legacy code**"
         ]
       },
       {
         "title": "Talent Cloud",
-        "description": "A comprehensive full-stack recruitment platform featuring advanced candidate matching, real-time communication, and integrated authentication systems.",
-        "features": [
-          "AI-powered matching",
-          "Real-time messaging",
-          "Advanced filtering",
-          "Cloud deployment"
+        "type": "Recruitment platform",
+        "role": "Full-stack developer",
+        "context": "Tekboot Solutions · 2025",
+        "summary": "A full-stack **recruitment platform** that matches candidates and jobs with **AI resume parsing** and a **recommendation engine**.",
+        "highlights": [
+          "**AI-powered matching** between candidates and offers",
+          "**Real-time messaging** between recruiters and candidates",
+          "**Advanced filtering** to search candidate profiles",
+          "**Keycloak** authentication and **AWS** cloud deployment"
         ]
       },
       {
         "title": "Deal Hub",
-        "description": "Cross-platform marketplace application enabling seamless buying and selling experiences with real-time notifications and secure payment integration.",
-        "features": [
-          "Cross-platform compatibility",
-          "Real-time notifications",
-          "Secure payments",
-          "User authentication"
+        "type": "Mobile marketplace",
+        "role": "Mobile developer",
+        "summary": "A **cross-platform marketplace** app for buying and selling, with **real-time notifications** and **secure payments**.",
+        "highlights": [
+          "One **React Native** codebase for **iOS and Android**",
+          "**Firebase** authentication and real-time data",
+          "**Stripe** integration for secure payments",
+          "**Real-time notifications** on offers and messages"
         ]
       },
       {
         "title": "Bankerize UI Toolkit",
-        "description": "Comprehensive component library built with modern development practices, featuring reusable components and design system guidelines.",
-        "features": [
-          "Reusable components",
-          "Design system",
-          "Documentation",
-          "Testing suite"
+        "type": "Design system",
+        "role": "Frontend developer",
+        "context": "Proxym IT · 2024",
+        "summary": "A **component library** and **design system** for banking interfaces, organised in an **NX monorepo**.",
+        "highlights": [
+          "Reusable **React** components styled with **Tailwind CSS**",
+          "Shared **design system** guidelines and tokens",
+          "Component **documentation** in **Storybook**",
+          "A **testing suite** covering the components"
         ]
       }
     ]
   },
   "Resume": {
-    "title": "Resume",
-    "subtitle": "View my full resume for more details about my experience and skills.",
     "downloadButton": "Download Resume"
   },
   "Contact": {
@@ -226,26 +245,17 @@
       "linkedin": "LinkedIn",
       "github": "GitHub"
     },
-    "form": {
-      "nameLabel": "Your Name",
-      "namePlaceholder": "John Doe",
-      "emailLabel": "Your Email",
-      "emailPlaceholder": "john@example.com",
-      "messageLabel": "Message",
-      "messagePlaceholder": "Tell me about your project...",
-      "sendButton": "Send Message",
-      "sending": "Sending..."
-    },
-    "errors": {
-      "nameRequired": "Name is required",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Email is invalid",
-      "messageRequired": "Message is required"
-    },
-    "success": "Message sent successfully!",
-    "error": "Failed to send message. Please try again later."
+    "eyebrow": "Contact",
+    "copy": "Copy email",
+    "copied": "Copied!",
+    "slide": "Slide to say hello",
+    "opening": "Opening mail",
+    "opened": "Say hi 👋",
+    "or": "or find me on"
   },
   "Footer": {
-    "rights": "© 2026 Helmi Hassine. All rights reserved."
+    "rights": "© 2026 Helmi Hassine. All rights reserved.",
+    "built": "Designed & built with liquid glass.",
+    "top": "Back to top"
   }
 }
