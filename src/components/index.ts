@@ -1,9 +1,0 @@
-export { SiteHeader } from './site-header';
-export { Hero } from './hero';
-export { Work } from './work';
-export { Services } from './services';
-export { Experience } from './experience';
-export { About } from './about';
-export { Contact } from './contact';
-export { SiteFooter } from './site-footer';
-export { JsonLd } from './JsonLd';
