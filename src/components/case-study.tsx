@@ -7,6 +7,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowUpRight,
+  ChartColumn,
   Check,
   Cloud,
   Expand,
@@ -33,6 +34,7 @@ const ICONS: Record<SurfaceIcon, typeof Monitor> = {
   infra: Cloud,
   device: Fingerprint,
   ai: Sparkles,
+  chart: ChartColumn,
 };
 
 type OpenShot = (shot: Shot, title: string) => void;

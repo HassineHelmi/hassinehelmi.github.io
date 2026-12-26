@@ -10,7 +10,7 @@ export interface Shot {
   height: number;
 }
 
-export type SurfaceIcon = 'web' | 'api' | 'mobile' | 'infra' | 'device' | 'ai';
+export type SurfaceIcon = 'web' | 'api' | 'mobile' | 'infra' | 'device' | 'ai' | 'chart';
 
 export interface CaseFeature {
   /** One image shows full width; two sit side by side; none makes it a text card. */

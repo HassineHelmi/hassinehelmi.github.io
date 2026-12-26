@@ -3,7 +3,7 @@ import type { CaseStudy } from './types';
 /**
  * Iron ERP case study. Facts come from the product's repositories (API, admin panel, K40 agent,
  * MCP server). Screenshots were taken on a local copy filled with sample data for a fictional
- * company; images live in public/img/iron-erp-*.
+ * company (dashboard sales were sample deliveries spread over a year); images live in public/img/iron-erp-*.
  */
 export const ironErp: CaseStudy = {
   slug: 'iron-erp',
@@ -115,6 +115,82 @@ export const ironErp: CaseStudy = {
     ],
   },
   chapters: [
+    {
+      id: 'dashboard',
+      icon: 'chart',
+      title: { en: 'The dashboard', fr: 'Le tableau de bord' },
+      summary: {
+        en: 'Sales, stock and the supply chain in charts, for any period.',
+        fr: "Ventes, stock et chaîne d'approvisionnement en graphiques, sur n'importe quelle période.",
+      },
+      features: [
+        {
+          images: [{ src: '/img/iron-erp-dash-sales.webp', width: 1920, height: 940 }],
+          title: { en: 'Sales at a glance', fr: "Les ventes en un coup d'œil" },
+          body: {
+            en: 'Delivered sales in kilograms for the chosen period, a month-by-month trend, the five clients who buy the most and the ten best-selling products. One client can be picked to see only their figures.',
+            fr: 'Les ventes livrées en kilos sur la période choisie, leur évolution mois par mois, les cinq meilleurs clients et les dix produits les plus vendus. On peut choisir un client pour ne voir que ses chiffres.',
+          },
+          points: [
+            { en: 'Delivered weight, returns excluded', fr: 'Poids livré, retours exclus' },
+            { en: 'Monthly sales trend', fr: 'Évolution mensuelle des ventes' },
+            { en: 'Top clients and top products', fr: 'Meilleurs clients et meilleurs produits' },
+            { en: 'Filter by client', fr: 'Filtre par client' },
+          ],
+        },
+        {
+          images: [
+            { src: '/img/iron-erp-dash-colors.webp', width: 1080, height: 828 },
+            { src: '/img/iron-erp-dash-lots.webp', width: 1080, height: 1015 },
+          ],
+          title: { en: 'Colours that sell, lots in stock', fr: 'Les couleurs qui se vendent, les lots en stock' },
+          body: {
+            en: 'For the best-selling product, or any family picked from the list, the dashboard shows which colours sell most. Next to it, the inventory summary lists every lot of a family with its colours, rolls and weights.',
+            fr: "Pour le produit le plus vendu, ou toute famille choisie dans la liste, le tableau de bord montre les couleurs qui se vendent le mieux. À côté, le résumé d'inventaire liste chaque lot d'une famille avec ses couleurs, ses rouleaux et ses poids.",
+          },
+          points: [
+            { en: 'Winning colours per product family', fr: 'Couleurs gagnantes par famille de produits' },
+            { en: 'Lots with their available colours', fr: 'Lots avec leurs couleurs disponibles' },
+            { en: 'Lot, roll and weight totals', fr: 'Totaux de lots, rouleaux et poids' },
+            { en: 'Search by lot number', fr: 'Recherche par numéro de lot' },
+          ],
+        },
+        {
+          images: [
+            { src: '/img/iron-erp-dash-warehouses.webp', width: 1080, height: 704 },
+            { src: '/img/iron-erp-dash-supply.webp', width: 1080, height: 632 },
+          ],
+          title: { en: 'Stock and supply chain', fr: "Stock et chaîne d'approvisionnement" },
+          body: {
+            en: 'Rolls available in each warehouse, filterable by product family; a click on a bar opens that inventory. Purchase orders and import containers are charted by status, so delays show up early.',
+            fr: "Les rouleaux disponibles dans chaque entrepôt, filtrables par famille de produits ; un clic sur une barre ouvre cet inventaire. Bons de commande et conteneurs d'import sont représentés par statut : les retards se voient tôt.",
+          },
+          points: [
+            { en: 'Rolls per warehouse', fr: 'Rouleaux par entrepôt' },
+            { en: 'Click a bar to open the inventory', fr: "Un clic sur une barre ouvre l'inventaire" },
+            { en: 'Purchase orders by status', fr: 'Bons de commande par statut' },
+            { en: 'Import containers by status', fr: "Conteneurs d'import par statut" },
+          ],
+        },
+        {
+          images: [
+            { src: '/img/iron-erp-dash-stats.webp', width: 1080, height: 607 },
+            { src: '/img/iron-erp-dash-pending.webp', width: 1080, height: 473 },
+          ],
+          title: { en: 'Start of the day', fr: 'Le début de journée' },
+          body: {
+            en: 'Quick stats for today, this week, this month or any date range: orders created, kilograms in and out, incoming purchase orders and returns. Each card opens the matching filtered list, and pending actions show what still needs someone.',
+            fr: "Des chiffres clés pour aujourd'hui, la semaine, le mois ou toute période : commandes créées, kilos entrés et sortis, commandes fournisseurs attendues et retours. Chaque carte ouvre la liste filtrée correspondante, et les actions en attente montrent ce qui attend encore quelqu'un.",
+          },
+          points: [
+            { en: 'Today, week, month or custom dates', fr: "Aujourd'hui, semaine, mois ou dates libres" },
+            { en: 'Each card opens its filtered list', fr: 'Chaque carte ouvre sa liste filtrée' },
+            { en: 'Stock waiting for validation', fr: 'Stock en attente de validation' },
+            { en: 'Orders not yet delivered', fr: 'Commandes pas encore livrées' },
+          ],
+        },
+      ],
+    },
     {
       id: 'operations',
       icon: 'web',
