@@ -138,9 +138,10 @@ export const getProjects = (t: Translate): Project[] => {
   > = [
     {
       slug: 'iron-erp',
-      technologies: ['NestJS', 'Node.js', 'Prisma', 'PostgreSQL', 'React', 'TypeScript'],
-      github: contactInfo.github,
-      screenshot: '/img/iron-erp.webp',
+      technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'Electron', 'MCP'],
+      demo: 'https://iron-erp.staging.moonify-tech.com/',
+      screenshot: '/img/iron-erp-cover.webp',
+      caseStudy: '/projects/iron-erp/',
     },
     {
       slug: 'iron-school',

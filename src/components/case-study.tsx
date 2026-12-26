@@ -4,7 +4,19 @@ import { useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Check, Cloud, Expand, Github, Monitor, Server, Smartphone } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Cloud,
+  Expand,
+  Fingerprint,
+  Github,
+  Monitor,
+  Server,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
 import { GlassButton } from './liquid-glass/glass-button';
 import { GlassCard } from './liquid-glass/glass-card';
 import { useTranslation } from '../context/LanguageContext';
@@ -14,7 +26,14 @@ import { containerClass } from './styles';
 
 const ScreenshotViewer = dynamic(() => import('./screenshot-viewer'), { ssr: false });
 
-const ICONS: Record<SurfaceIcon, typeof Monitor> = { web: Monitor, api: Server, mobile: Smartphone, infra: Cloud };
+const ICONS: Record<SurfaceIcon, typeof Monitor> = {
+  web: Monitor,
+  api: Server,
+  mobile: Smartphone,
+  infra: Cloud,
+  device: Fingerprint,
+  ai: Sparkles,
+};
 
 type OpenShot = (shot: Shot, title: string) => void;
 
@@ -107,6 +126,31 @@ function WideFeature({
         <Points points={feature.points} l={l} />
       </div>
     </article>
+  );
+}
+
+/** Features with no screenshot: a card each, two per row. */
+function TextFeature({ feature, index, l }: { feature: CaseFeature; index: number; l: (s: Localized) => string }) {
+  return (
+    <Reveal
+      as="li"
+      delay={(index % 2) * 80}
+      className="flex flex-col rounded-3xl border border-border bg-white/70 p-6 sm:p-8 dark:bg-white/[0.04]"
+    >
+      <span className="font-serif text-3xl leading-none text-accent-text italic">{pad(index + 1)}</span>
+      <h3 className="mt-4 text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">{l(feature.title)}</h3>
+      <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{l(feature.body)}</p>
+      {feature.points.length ? (
+        <ul className="mt-6 space-y-3 border-t border-border pt-6">
+          {feature.points.map((point) => (
+            <li key={point.en} className="flex gap-3 text-[15px] leading-snug text-muted-foreground">
+              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-text" />
+              {l(point)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </Reveal>
   );
 }
 
@@ -390,11 +434,19 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
                 </ul>
               ) : null}
 
-              <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
-                {chapter.features.map((feature, i) => (
-                  <Feature key={feature.title.en} feature={feature} index={i} l={l} onOpen={open} />
-                ))}
-              </div>
+              {chapter.features.every((feature) => !feature.images.length) ? (
+                <ul className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2 lg:gap-6">
+                  {chapter.features.map((feature, i) => (
+                    <TextFeature key={feature.title.en} feature={feature} index={i} l={l} />
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
+                  {chapter.features.map((feature, i) => (
+                    <Feature key={feature.title.en} feature={feature} index={i} l={l} onOpen={open} />
+                  ))}
+                </div>
+              )}
             </div>
           </section>
         );

@@ -10,10 +10,10 @@ export interface Shot {
   height: number;
 }
 
-export type SurfaceIcon = 'web' | 'api' | 'mobile' | 'infra';
+export type SurfaceIcon = 'web' | 'api' | 'mobile' | 'infra' | 'device' | 'ai';
 
 export interface CaseFeature {
-  /** One image shows full width; two sit side by side. */
+  /** One image shows full width; two sit side by side; none makes it a text card. */
   images: Shot[];
   title: Localized;
   body: Localized;

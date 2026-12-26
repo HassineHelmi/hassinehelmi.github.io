@@ -184,15 +184,16 @@
     },
     "items": [
       {
-        "title": "Iron-ERP",
+        "title": "Iron ERP",
         "type": "Enterprise ERP",
         "role": "Full-stack developer",
-        "summary": "A custom **ERP** for a textile company, built around **supply chain**, **purchasing** and roll-level **inventory traceability**.",
+        "summary": "An **ERP** for a textile trading company: **container imports**, fabric **rolls traced by barcode**, sales and invoices, plus **staff attendance** from a **ZKTeco** clock and a **Claude** connector.",
         "highlights": [
-          "Scalable **REST APIs** for products, suppliers and **purchase orders**",
-          "End-to-end **inventory management** with **warehouse tracking**",
-          "**Barcode scanning** to trace every fabric roll",
-          "**Database optimisation** and refactoring of **legacy code**"
+          "**Purchasing and imports** with container status, from the supplier's order to the warehouse",
+          "Roll-level **inventory** across warehouses, with a **barcode** on every roll",
+          "**ZKTeco K40 attendance**: per-device tokens, a Windows agent, and **worked hours** computed every day",
+          "Shift **rotations**, night shifts and a **day review** to fix a missed badge",
+          "An **MCP server** so the owner can **ask Claude** about sales, stock and payments in plain words"
         ]
       },
       {

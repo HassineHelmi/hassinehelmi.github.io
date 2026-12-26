@@ -10,6 +10,8 @@ const BUCKETS: Array<[RegExp, number[]]> = [
   [/^iron-school-app-/, [640]],
   [/^iron-school-admin-(students|results|analytics|communication|users)$/, [640, 1080, 1280]],
   [/^(portrait|deal-hub|iron-school-(timetables|exams|payments|admin-mobile|mobile-[\w-]+))$/, [640, 1080]],
+  [/^iron-erp-(daily|schedule)$/, [640, 1080, 1280]],
+  [/^iron-erp-(?!cover$)[\w-]+$/, [640, 1080]],
 ];
 
 export default function imageLoader({ src, width }: { src: string; width: number }) {

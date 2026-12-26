@@ -184,15 +184,16 @@
     },
     "items": [
       {
-        "title": "Iron-ERP",
+        "title": "Iron ERP",
         "type": "ERP d'entreprise",
         "role": "Développeur full-stack",
-        "summary": "Un **ERP** sur mesure pour une entreprise textile, centré sur la **chaîne d'approvisionnement**, les **achats** et la **traçabilité des stocks** au rouleau près.",
+        "summary": "Un **ERP** pour une entreprise de négoce textile : **imports par conteneur**, **rouleaux tracés par code-barres**, ventes et factures, plus la **présence du personnel** via une pointeuse **ZKTeco** et un connecteur **Claude**.",
         "highlights": [
-          "**API REST** évolutives pour les produits, fournisseurs et **bons de commande**",
-          "**Gestion des stocks** de bout en bout avec **suivi des entrepôts**",
-          "**Lecture de codes-barres** pour tracer chaque rouleau de tissu",
-          "**Optimisation de la base de données** et refonte du **code existant**"
+          "**Achats et imports** avec le statut des conteneurs, de la commande fournisseur à l'entrepôt",
+          "**Stock** au rouleau près dans tous les entrepôts, avec un **code-barres** sur chaque rouleau",
+          "**Présence ZKTeco K40** : un jeton par appareil, un agent Windows et des **heures travaillées** calculées chaque jour",
+          "**Rotations** d'équipes, équipes de nuit et **revue de journée** pour corriger un oubli de badge",
+          "Un **serveur MCP** pour que le gérant **interroge Claude** sur les ventes, le stock et les paiements en langage courant"
         ]
       },
       {
