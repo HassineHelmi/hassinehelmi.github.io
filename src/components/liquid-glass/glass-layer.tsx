@@ -8,6 +8,10 @@
 //     Get started <ArrowRight />
 //   </a>
 //
+// Mark an element pinned over the page (a fixed header, a dock) with `data-glass-over`: glass
+// in the page leaves it out of what it bends and mirrors, and so keeps reading its picture
+// along as the page scrolls under it, instead of taking a new one on every frame it is near.
+//
 // The host keeps its own CSS look until the first glass frame is drawn, then the layer
 // sets `data-glass-ready` and the host drops its background, border and shadow (the
 // glass now draws them). Without WebGL2 nothing changes: the CSS look stays. Clear glass
@@ -247,6 +251,26 @@ const PULSE_BEND = { amount: 0.5, in: 30, out: 5, even: 4, back: 12 }
  * take theirs on the same frame: `apart` ms lie between one and the next.
  */
 const SETTLE = { after: 120, apart: 50 }
+/**
+ * Glass pinned to the viewport (a fixed header, a dock) over a page that scrolls under it would
+ * take a new picture of the page on every frame of the scroll: the page moves behind it, and a
+ * walk of the page is the most a frame of glass can cost (several glasses in a header, several
+ * walks a frame). Such glass takes its picture with this many px to spare above and below, and
+ * while the page scrolls it reads the same picture further along, as glass with `slack` does. It
+ * takes no new one while the scroll goes on: one that runs past the room (a jump to a section)
+ * reads the edge of the picture until it ends, and the glass then takes one where it rests
+ * (SETTLE, one glass at a time). A picture with room costs more than one without, but it is
+ * taken once a scroll, not on every frame of it.
+ */
+const PIN_ROOM = 200
+/** Whether an element, or one of its ancestors, is pinned to the viewport (fixed or sticky). */
+function pinnedToViewport(el: Element | null): boolean {
+  for (let node = el; node && node !== document.body; node = node.parentElement) {
+    const position = getComputedStyle(node).position
+    if (position === 'fixed' || position === 'sticky') return true
+  }
+  return false
+}
 /** When the next of those pictures may be taken, and when glass with room in its picture last moved. */
 let settleFrom = 0
 let movedAt = 0
@@ -564,6 +588,8 @@ export function GlassLayer({
     if (!canvas || !host || !ctx || !engine) return
 
     const clear = material === 'clear'
+    // Pinned glass reads its picture along while the page scrolls under it (PIN_ROOM).
+    const pinnedRoom = clear && !live && pinnedToViewport(host) ? PIN_ROOM : 0
     let w = 0
     let h = 0
     let hasDroplet = false
@@ -1007,7 +1033,7 @@ export function GlassLayer({
               const r = host.getBoundingClientRect()
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
               drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
-                skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
+                skip: (el) => el === host || el.hasAttribute('data-glass-skip') || el.hasAttribute('data-glass-over') || (!!except && el.matches(except)),
                 onStale: dirty,
               })
             },
@@ -1057,10 +1083,15 @@ export function GlassLayer({
                   const at = back.getTransform()
                   const moved = key !== page.key
                   // (A twentieth of a px either way, as a scroll is given: glass with no room one way has not moved that way.)
+                  // Pinned glass that has not moved in the window: only the page has gone by under it,
+                  // and the picture it has is read further along (PIN_ROOM), whatever else is pinned
+                  // or moves on the page.
+                  const glides =
+                    pinnedRoom > 0 && Math.abs(lx - page.lx) < 0.05 && Math.abs(ly - page.ly) < 0.05 && scrollX === page.sx
                   const holds =
                     !live &&
                     page.ex + page.ey > 0 &&
-                    still &&
+                    (still || glides) &&
                     at.a === page.a &&
                     at.d === page.d &&
                     dx - padX > page.box.left - 0.05 &&
@@ -1069,6 +1100,9 @@ export function GlassLayer({
                     dy + h + padBottom < page.box.bottom + 0.05
                   const byScroll = page.scrolled
                   page.scrolled = false
+                  // Pinned glass the page has run past the room of, mid-scroll: it reads the edge of
+                  // the picture it has, and takes a new one once the scroll ends (PIN_ROOM).
+                  const coasts = glides && !holds && byScroll && page.ey > 0 && at.a === page.a && at.d === page.d
                   // Glass this one melts into (COHESION) is the same body now: the picture leaves it out.
                   if (page.near !== view.near) {
                     page.near = view.near
@@ -1083,7 +1117,8 @@ export function GlassLayer({
                   // when the colour of the page itself has changed: a theme.)
                   const aged = now - page.at > (live ? 12 : 120)
                   const carried = rides && byScroll
-                  const again = !!page.ctx && (page.stale || (holds ? recoloured : (moved && !rides) || (aged && !carried)))
+                  const again =
+                    !!page.ctx && (page.stale || (holds || coasts ? recoloured : (moved && !rides) || (aged && !carried)))
                   clearTimeout(page.timer)
                   page.timer = 0
                   if (page.ctx && again) {
@@ -1096,7 +1131,7 @@ export function GlassLayer({
                     page.sx = scrollX
                     page.sy = scrollY
                     const rx = live ? 0 : roomX
-                    const ry = live ? 0 : roomY
+                    const ry = live ? 0 : Math.max(roomY, pinnedRoom)
                     const ex = Math.round(rx * at.a)
                     const ey = Math.round(ry * at.d)
                     page.ex = ex
@@ -1121,7 +1156,7 @@ export function GlassLayer({
                       region: reach,
                       // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
                       pinnedIn: region,
-                      skip: (el) => el === host || el.hasAttribute('data-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
+                      skip: (el) => el === host || el.hasAttribute('data-glass-skip') || el.hasAttribute('data-glass-over') || !!view.near?.includes(el) || (!!except && el.matches(except)),
                       onStale: () => {
                         page.stale = true
                         view.dirty = true
@@ -1143,9 +1178,11 @@ export function GlassLayer({
                   back.save()
                   back.setTransform(1, 0, 0, 1, 0, 0)
                   // Whole device pixels: the picture is not resampled on the way.
-                  const kept = holds && !again
-                  const ox = kept ? -Math.round(page.ex + page.a * dx + page.e - at.e) : -page.ex
-                  const oy = kept ? -Math.round(page.ey + page.d * dy + page.f - at.f) : -page.ey
+                  const kept = (holds || coasts) && !again
+                  // (Coasting, the read stops at the picture's edge.)
+                  const edge = (o: number, room: number) => (coasts ? Math.min(0, Math.max(-2 * room, o)) : o)
+                  const ox = kept ? edge(-Math.round(page.ex + page.a * dx + page.e - at.e), page.ex) : -page.ex
+                  const oy = kept ? edge(-Math.round(page.ey + page.d * dy + page.f - at.f), page.ey) : -page.ey
                   back.drawImage(page.canvas, ox, oy)
                   back.restore()
                   // Away from where the picture was taken, or asked to draw again with one that has

@@ -839,8 +839,10 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       else if (!found.loose) {
         // A transform from a stylesheet stays put (a centred box); one written inline is a script's, and may follow the scroll.
         const inline = (element as HTMLElement).style as CSSStyleDeclaration | undefined
+        // Only an animation still running moves: one that has ended and holds its last frame
+        // (`fill-mode: both`, a reveal on entry) is as still as the rest of the page.
         found.loose =
-          style.animationName !== 'none' ||
+          (style.animationName !== 'none' && element.getAnimations().some((a) => a.playState === 'running')) ||
           (style.backgroundImage !== 'none' && style.backgroundAttachment.includes('fixed')) ||
           (!!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale))
       }

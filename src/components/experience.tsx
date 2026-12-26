@@ -46,7 +46,9 @@ export function Experience() {
               { value: 'education', label: t('Experience.tabs.education'), icon: <GraduationCap aria-hidden /> },
               { value: 'certs', label: t('Experience.tabs.certs'), icon: <Award aria-hidden /> },
             ]}
-            className="max-w-full overflow-x-auto"
+            // No scroll box: the glass draws past the tabs (its rim and glow), and a scroll box
+            // would clip it and scroll. On a phone the tabs drop their icons to fit instead.
+            className="max-w-full min-[360px]:max-sm:[&_[data-slot=segmented-control-item]]:px-3 max-sm:[&_[data-slot=segmented-control-item]>span:has(svg)]:hidden max-[359px]:[&_[data-slot=segmented-control-item]]:px-2 max-[359px]:[&_[data-slot=segmented-control-item]]:text-xs"
           />
           <GlassButton asChild size="lg" icon={<Download aria-hidden />}>
             <a href={resumePath(language)} download>

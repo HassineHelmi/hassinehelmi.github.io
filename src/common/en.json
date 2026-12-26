@@ -177,19 +177,37 @@
       "context": "Context",
       "built": "What I built",
       "stack": "Stack",
-      "expand": "View full screenshot"
+      "expand": "View full screenshot",
+      "demo": "Live demo",
+      "features": "Key features",
+      "caseStudy": "Read the case study"
     },
     "items": [
       {
-        "title": "Iron-ERP",
+        "title": "Iron ERP",
         "type": "Enterprise ERP",
         "role": "Full-stack developer",
-        "summary": "A custom **ERP** for a textile company, built around **supply chain**, **purchasing** and roll-level **inventory traceability**.",
+        "summary": "An **ERP** for a textile trading company: **container imports**, fabric **rolls traced by barcode**, sales and invoices, plus **staff attendance** from a **ZKTeco** clock and a **Claude** connector.",
         "highlights": [
-          "Scalable **REST APIs** for products, suppliers and **purchase orders**",
-          "End-to-end **inventory management** with **warehouse tracking**",
-          "**Barcode scanning** to trace every fabric roll",
-          "**Database optimisation** and refactoring of **legacy code**"
+          "**Purchasing and imports** with container status, from the supplier's order to the warehouse",
+          "Roll-level **inventory** across warehouses, with a **barcode** on every roll",
+          "**ZKTeco K40 attendance**: per-device tokens, a Windows agent, and **worked hours** computed every day",
+          "Shift **rotations**, night shifts and a **day review** to fix a missed badge",
+          "An **MCP server** so the owner can **ask Claude** about sales, stock and payments in plain words"
+        ]
+      },
+      {
+        "title": "Iron School",
+        "type": "School management platform",
+        "role": "Full-stack developer",
+        "context": "Team project",
+        "summary": "A **school management platform** pairing a **web admin** for staff with a **parent mobile app**, covering everyday school life from **timetables** to **fees**.",
+        "highlights": [
+          "**Student, teacher and class** records, with parents and tags linked to each student",
+          "**Weekly timetables** by class and room, and **exam planning** with progress statistics",
+          "**Discipline tracking**: warnings, exclusions, absences and lateness, charted over time",
+          "**Fee management** with **instalments** and payment status per student",
+          "A **parent mobile app** for timetables, attendance and **multiple children**, in **French and English**"
         ]
       },
       {
@@ -257,5 +275,17 @@
     "rights": "© 2026 Helmi Hassine. All rights reserved.",
     "built": "Designed & built with liquid glass.",
     "top": "Back to top"
+  },
+  "CaseStudy": {
+    "eyebrow": "Case study",
+    "back": "All projects",
+    "demo": "Live demo",
+    "site": "Product site",
+    "appStore": "App Store",
+    "playStore": "Google Play",
+    "open": "Open screenshot",
+    "next": "Back to all projects",
+    "contact": "Get in touch",
+    "outro": "Want something like this built?"
   }
 }

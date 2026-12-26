@@ -198,6 +198,18 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     let color: Rgb = [0, 0, 0]
     let surface: Rgb = [1, 1, 1]
     let selectedColor = 'white'
+    /** What the options looked like when the lens last painted them ('' = paint them again), and how often they have changed since it began. */
+    let optionsKey = ''
+    let optionsChanged = 0
+    /** A change inside the options, not to the lens's own parts (its canvas, the highlight it fades) or its moving flags. */
+    const touchesOptions = (m: MutationRecord) => {
+      const el = m.target instanceof Element ? m.target : m.target.parentElement
+      if (!el || el instanceof HTMLCanvasElement || el.closest('[data-glass-highlight]')) return false
+      return !(el === root && m.attributeName?.startsWith('data-glass-'))
+    }
+    const optionsSeen = new MutationObserver((records) => {
+      if (records.some(touchesOptions)) optionsChanged++
+    })
     /** The track the options sit on, as the clear lens shows it. */
     let track: Rgb = [1, 1, 1]
     const luminance = (c: readonly number[]) => {
@@ -392,9 +404,19 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           edgeClear: 0,
           refraction: {
             paint: (back, front) => {
+              // While the lens travels, only it moves: the options it bends stay where they are,
+              // and the picture of them is kept unless something about them has changed.
+              if (optionsSeen.takeRecords().some(touchesOptions)) optionsChanged++
+              const key =
+                'glassMoving' in root.dataset
+                  ? `${optionsChanged}|${selectedColor}|${root.offsetWidth}x${root.offsetHeight}|${document.documentElement.className}|${document.documentElement.lang}|${root.querySelector(':hover, :focus-visible')?.textContent ?? ''}`
+                  : ''
+              if (key && key === optionsKey) return false
+              optionsKey = key
               back.translate(padX, padTop)
               front.translate(padX, padTop)
               paintOptions(back, front, root, selectedColor, through, () => {
+                optionsKey = ''
                 view.dirty = true
                 engine.wake()
               })
@@ -616,6 +638,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       view.visible = entry.isIntersecting
     })
     io.observe(root)
+    optionsSeen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true })
     const ro = new ResizeObserver(() => {
       syncOrientation()
       if (!active) sync(false)
@@ -629,6 +652,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       io.disconnect()
       ro.disconnect()
       mo.disconnect()
+      optionsSeen.disconnect()
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('keydown', onKey, { capture: true })
       root.removeEventListener('dragstart', onDragStart)

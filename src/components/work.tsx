@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { ArrowUpRight, Expand, Github } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Expand, Github } from 'lucide-react';
 import { GlassButton } from './liquid-glass/glass-button';
 import { GlassCard } from './liquid-glass/glass-card';
 import { useTranslation } from '../context/LanguageContext';
@@ -20,7 +21,10 @@ const ORBS: Array<[1 | 2 | 3 | 4 | 5, 1 | 2 | 3 | 4 | 5]> = [
   [3, 4],
 ];
 
-/** The screenshot in a window of glass. Hovering pans down a tall capture; the button opens it whole. */
+/**
+ * The screenshot in a window of glass. Hovering pans down a tall capture; the button opens it whole,
+ * or, for a project with a case study, the whole picture leads to it.
+ */
 function Showcase({ project, index }: { project: Project; index: number }) {
   const { t } = useTranslation();
   const [a, b] = ORBS[index % ORBS.length];
@@ -48,6 +52,14 @@ function Showcase({ project, index }: { project: Project; index: number }) {
         </div>
 
         <div className="relative aspect-[16/11] overflow-hidden rounded-[22px] bg-white">
+          {project.caseStudy ? (
+            <Link
+              href={project.caseStudy}
+              aria-label={`${t('Projects.labels.caseStudy')}: ${project.title}`}
+              className="absolute inset-0 z-10 rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            />
+          ) : null}
+
           {project.screenshot ? (
             <Image
               src={project.screenshot}
@@ -59,7 +71,15 @@ function Showcase({ project, index }: { project: Project; index: number }) {
             />
           ) : null}
 
-          {project.screenshot ? (
+          {project.caseStudy ? (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute right-3 bottom-3 z-20 inline-flex h-9 items-center gap-2 rounded-full bg-black/70 px-4 text-sm font-medium text-white backdrop-blur transition-transform group-hover:translate-x-[-2px]"
+            >
+              {t('Projects.labels.caseStudy')}
+              <ArrowRight className="size-4" />
+            </span>
+          ) : project.screenshot ? (
             <div className="absolute right-3 bottom-3">
               <GlassButton size="sm" icon={<Expand aria-hidden />} onClick={() => setViewer('open')}>
                 {t('Projects.labels.expand')}
@@ -81,15 +101,33 @@ function Showcase({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function SourceLink({ href }: { href: string }) {
+/** Case study, demo and source buttons; any may be missing. The first one carries the accent. */
+function ProjectLinks({ project }: { project: Project }) {
   const { t } = useTranslation();
+  const accent = { material: 'tinted', className: 'bg-accent text-white' } as const;
   return (
-    <GlassButton asChild size="md" icon={<ArrowUpRight aria-hidden />}>
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        <Github aria-hidden />
-        {t('Projects.sourceCode')}
-      </a>
-    </GlassButton>
+    <div className="flex flex-wrap gap-2">
+      {project.caseStudy ? (
+        <GlassButton asChild size="md" {...accent} icon={<ArrowRight aria-hidden />}>
+          <Link href={project.caseStudy}>{t('Projects.labels.caseStudy')}</Link>
+        </GlassButton>
+      ) : null}
+      {project.demo ? (
+        <GlassButton asChild size="md" {...(project.caseStudy ? {} : accent)} icon={<ArrowUpRight aria-hidden />}>
+          <a href={project.demo} target="_blank" rel="noopener noreferrer">
+            {t('Projects.labels.demo')}
+          </a>
+        </GlassButton>
+      ) : null}
+      {project.github ? (
+        <GlassButton asChild size="md" icon={<ArrowUpRight aria-hidden />}>
+          <a href={project.github} target="_blank" rel="noopener noreferrer">
+            <Github aria-hidden />
+            {t('Projects.sourceCode')}
+          </a>
+        </GlassButton>
+      ) : null}
+    </div>
   );
 }
 
@@ -136,12 +174,21 @@ export function Work() {
                       id={`project-${project.slug}`}
                       className="text-4xl leading-[0.95] font-semibold tracking-[-0.05em] sm:text-6xl lg:text-7xl"
                     >
-                      {project.title}
+                      {project.caseStudy ? (
+                        <Link
+                          href={project.caseStudy}
+                          className="decoration-accent decoration-[0.06em] underline-offset-[0.12em] hover:underline"
+                        >
+                          {project.title}
+                        </Link>
+                      ) : (
+                        project.title
+                      )}
                     </h3>
                   </Reveal>
-                  {project.github ? (
+                  {project.github || project.demo || project.caseStudy ? (
                     <div className="hidden shrink-0 sm:block">
-                      <SourceLink href={project.github} />
+                      <ProjectLinks project={project} />
                     </div>
                   ) : null}
                 </div>
@@ -173,7 +220,7 @@ export function Work() {
                     </dl>
 
                     <h4 className="mt-10 font-mono text-[11px] tracking-[0.22em] text-muted-foreground uppercase">
-                      {t('Projects.labels.built')}
+                      {t(project.team ? 'Projects.labels.features' : 'Projects.labels.built')}
                     </h4>
                     <ol className="mt-4 space-y-3">
                       {project.highlights.map((highlight, i) => (
@@ -197,9 +244,9 @@ export function Work() {
                       ))}
                     </div>
 
-                    {project.github ? (
+                    {project.github || project.demo || project.caseStudy ? (
                       <div className="mt-8 sm:hidden">
-                        <SourceLink href={project.github} />
+                        <ProjectLinks project={project} />
                       </div>
                     ) : null}
                   </div>

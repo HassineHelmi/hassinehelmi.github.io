@@ -70,7 +70,7 @@ export function Reveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: 'div' | 'p' | 'h2' | 'h3' | 'span' | 'li';
+  as?: 'div' | 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'li';
 }) {
   const ref = useRef<HTMLElement>(null);
 

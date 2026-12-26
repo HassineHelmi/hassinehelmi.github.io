@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState, type MouseEvent } from 'react';
-import { BriefcaseBusiness, Layers, Mail, Moon, Route, Sun, UserRound } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, BriefcaseBusiness, Layers, Mail, Moon, Route, Sun, UserRound } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { GlassButton } from './liquid-glass/glass-button';
 import { GlassTabs } from './liquid-glass/glass-tabs';
@@ -23,39 +24,49 @@ type SectionId = (typeof NAV)[number]['id'];
 /** The page-turn wave is a large module: fetched the first time it may be needed, not with the page. */
 const loadSweep = () => import('./liquid-glass/glass-sweep');
 
-/** Which section sits across the middle of the screen. Measured at most once a frame. */
+/**
+ * Which section sits across the middle of the screen. Where each section starts is measured only
+ * when the page changes size; a scroll then compares numbers, with no layout read on its frames.
+ */
 function useActiveSection() {
   const [active, setActive] = useState<SectionId | null>(null);
 
   useEffect(() => {
     const nodes = NAV.map((item) => document.getElementById(item.id)).filter((n): n is HTMLElement => n !== null);
+    let tops: number[] = [];
     let frame = 0;
-    const measure = () => {
+    let last: SectionId | null | undefined;
+    const pick = () => {
       frame = 0;
-      const line = window.innerHeight * 0.45;
+      const line = window.scrollY + window.innerHeight * 0.45;
       let current: SectionId | null = null;
-      for (const node of nodes) {
-        if (node.getBoundingClientRect().top <= line) current = node.id as SectionId;
-      }
-      setActive(current);
+      for (let i = 0; i < nodes.length; i++) if (tops[i] <= line) current = nodes[i].id as SectionId;
+      if (current !== last) setActive((last = current));
+    };
+    const measure = () => {
+      tops = nodes.map((node) => node.getBoundingClientRect().top + window.scrollY);
+      pick();
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+      if (!frame) frame = requestAnimationFrame(pick);
     };
     measure();
+    // Images loading, fonts swapping or a language change move the sections: measure again.
+    const resized = new ResizeObserver(() => requestAnimationFrame(measure));
+    resized.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
     return () => {
       cancelAnimationFrame(frame);
+      resized.disconnect();
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
     };
   }, []);
 
   return active;
 }
 
-export function SiteHeader() {
+/** `case-study`: a page of its own, so the logo and a back button lead home instead of section tabs. */
+export function SiteHeader({ page = 'home' }: { page?: 'home' | 'case-study' }) {
   const { t, language, setLanguage } = useTranslation();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -64,6 +75,7 @@ export function SiteHeader() {
   useEffect(() => setMounted(true), []);
 
   const isDark = mounted && resolvedTheme === 'dark';
+  const home = page === 'home';
 
   const toggleTheme = async (event: MouseEvent<HTMLButtonElement>) => {
     const control = event.currentTarget;
@@ -100,36 +112,53 @@ export function SiteHeader() {
         {t('A11y.skip')}
       </a>
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      {/* `data-glass-over`: glass in the page that scrolls under the header leaves it out of what it bends (it lies on top). */}
+      <header data-glass-over="" className="pointer-events-none fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-4 sm:px-6">
           <div className="pointer-events-auto">
             <GlassButton asChild size="lg" className="w-12 px-0 font-semibold tracking-[-0.04em]">
-              <a
-                href="#home"
-                aria-label="Helmi Hassine — home"
-                onClick={(e) => {
-                  e.preventDefault();
-                  go('home');
-                }}
-              >
-                HH
-              </a>
+              {home ? (
+                <a
+                  href="#home"
+                  aria-label="Helmi Hassine — home"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go('home');
+                  }}
+                >
+                  HH
+                </a>
+              ) : (
+                <Link href="/" aria-label="Helmi Hassine — home">
+                  HH
+                </Link>
+              )}
             </GlassButton>
           </div>
 
-          <nav aria-label={t('A11y.primary')} className="pointer-events-auto hidden lg:block">
-            <GlassBar>
-              <GlassTabs
-                aria-label={t('A11y.primary')}
-                size="lg"
-                value={active}
-                onValueChange={go}
-                options={tabs}
-                className="!bg-transparent !p-0"
-                highlightClassName="bg-white/90 dark:bg-white/20"
-              />
-            </GlassBar>
-          </nav>
+          {home ? null : (
+            <div className="pointer-events-auto">
+              <GlassButton asChild size="lg" icon={<ArrowLeft aria-hidden />} iconPosition="start">
+                <Link href="/#work">{t('CaseStudy.back')}</Link>
+              </GlassButton>
+            </div>
+          )}
+
+          {home ? (
+            <nav aria-label={t('A11y.primary')} className="pointer-events-auto hidden lg:block">
+              <GlassBar>
+                <GlassTabs
+                  aria-label={t('A11y.primary')}
+                  size="lg"
+                  value={active}
+                  onValueChange={go}
+                  options={tabs}
+                  className="!bg-transparent !p-0"
+                  highlightClassName="bg-white/90 dark:bg-white/20"
+                />
+              </GlassBar>
+            </nav>
+          ) : null}
 
           <div className="pointer-events-auto" role="group" aria-label={t('A11y.controls')}>
             <GlassBar className="flex items-center gap-0.5">
@@ -158,19 +187,25 @@ export function SiteHeader() {
       </header>
 
       {/* Phones and tablets: a dock at the bottom, icons only. */}
-      <nav aria-label={t('A11y.primary')} className="fixed inset-x-0 bottom-4 z-50 flex justify-center lg:hidden">
-        <GlassBar>
-          <GlassTabs
-            aria-label={t('A11y.primary')}
-            size="lg"
-            value={active}
-            onValueChange={go}
-            options={tabs.map((tab) => ({ value: tab.value, label: '', icon: tab.icon, 'aria-label': tab.label }))}
-            className="!bg-transparent !p-0"
-            highlightClassName="bg-white/90 dark:bg-white/20"
-          />
-        </GlassBar>
-      </nav>
+      {home ? (
+        <nav
+          aria-label={t('A11y.primary')}
+          data-glass-over=""
+          className="fixed inset-x-0 bottom-4 z-50 flex justify-center lg:hidden"
+        >
+          <GlassBar>
+            <GlassTabs
+              aria-label={t('A11y.primary')}
+              size="lg"
+              value={active}
+              onValueChange={go}
+              options={tabs.map((tab) => ({ value: tab.value, label: '', icon: tab.icon, 'aria-label': tab.label }))}
+              className="!bg-transparent !p-0"
+              highlightClassName="bg-white/90 dark:bg-white/20"
+            />
+          </GlassBar>
+        </nav>
+      ) : null}
     </>
   );
 }
