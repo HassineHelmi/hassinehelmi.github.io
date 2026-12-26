@@ -177,7 +177,10 @@
       "context": "Contexte",
       "built": "Ce que j'ai réalisé",
       "stack": "Stack",
-      "expand": "Voir la capture complète"
+      "expand": "Voir la capture complète",
+      "demo": "Démo en ligne",
+      "features": "Fonctionnalités clés",
+      "caseStudy": "Lire l'étude de cas"
     },
     "items": [
       {
@@ -190,6 +193,20 @@
           "**Gestion des stocks** de bout en bout avec **suivi des entrepôts**",
           "**Lecture de codes-barres** pour tracer chaque rouleau de tissu",
           "**Optimisation de la base de données** et refonte du **code existant**"
+        ]
+      },
+      {
+        "title": "Iron School",
+        "type": "Plateforme de gestion scolaire",
+        "role": "Développeur full-stack",
+        "context": "Projet d'équipe",
+        "summary": "Une **plateforme de gestion scolaire** qui associe une **administration web** pour l'équipe à une **application mobile pour les parents**, des **emplois du temps** jusqu'aux **frais de scolarité**.",
+        "highlights": [
+          "Dossiers **élèves, enseignants et classes**, avec parents et étiquettes liés à chaque élève",
+          "**Emplois du temps** hebdomadaires par classe et par salle, et **planification des examens** avec statistiques d'avancement",
+          "**Suivi de la discipline** : avertissements, exclusions, absences et retards, suivis dans le temps",
+          "**Gestion des frais** avec **paiements échelonnés** et statut de paiement par élève",
+          "Une **application mobile parents** pour l'emploi du temps, les présences et **plusieurs enfants**, en **français et en anglais**"
         ]
       },
       {
@@ -257,5 +274,17 @@
     "rights": "© 2026 Helmi Hassine. Tous droits réservés.",
     "built": "Conçu et développé en verre liquide.",
     "top": "Haut de page"
+  },
+  "CaseStudy": {
+    "eyebrow": "Étude de cas",
+    "back": "Tous les projets",
+    "demo": "Démo en ligne",
+    "site": "Site du produit",
+    "appStore": "App Store",
+    "playStore": "Google Play",
+    "open": "Ouvrir la capture",
+    "next": "Retour aux projets",
+    "contact": "Me contacter",
+    "outro": "Un projet de ce genre en tête ?"
   }
 }

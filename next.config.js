@@ -5,7 +5,7 @@ const nextConfig = {
     // Pre-resized WebP files in public/img (see src/lib/image-loader.ts).
     loader: 'custom',
     loaderFile: './src/lib/image-loader.ts',
-    deviceSizes: [640, 1080, 1920],
+    deviceSizes: [640, 1080, 1280, 1920],
     imageSizes: [],
   },
   trailingSlash: true,

@@ -177,7 +177,10 @@
       "context": "Context",
       "built": "What I built",
       "stack": "Stack",
-      "expand": "View full screenshot"
+      "expand": "View full screenshot",
+      "demo": "Live demo",
+      "features": "Key features",
+      "caseStudy": "Read the case study"
     },
     "items": [
       {
@@ -190,6 +193,20 @@
           "End-to-end **inventory management** with **warehouse tracking**",
           "**Barcode scanning** to trace every fabric roll",
           "**Database optimisation** and refactoring of **legacy code**"
+        ]
+      },
+      {
+        "title": "Iron School",
+        "type": "School management platform",
+        "role": "Full-stack developer",
+        "context": "Team project",
+        "summary": "A **school management platform** pairing a **web admin** for staff with a **parent mobile app**, covering everyday school life from **timetables** to **fees**.",
+        "highlights": [
+          "**Student, teacher and class** records, with parents and tags linked to each student",
+          "**Weekly timetables** by class and room, and **exam planning** with progress statistics",
+          "**Discipline tracking**: warnings, exclusions, absences and lateness, charted over time",
+          "**Fee management** with **instalments** and payment status per student",
+          "A **parent mobile app** for timetables, attendance and **multiple children**, in **French and English**"
         ]
       },
       {
@@ -257,5 +274,17 @@
     "rights": "© 2026 Helmi Hassine. All rights reserved.",
     "built": "Designed & built with liquid glass.",
     "top": "Back to top"
+  },
+  "CaseStudy": {
+    "eyebrow": "Case study",
+    "back": "All projects",
+    "demo": "Live demo",
+    "site": "Product site",
+    "appStore": "App Store",
+    "playStore": "Google Play",
+    "open": "Open screenshot",
+    "next": "Back to all projects",
+    "contact": "Get in touch",
+    "outro": "Want something like this built?"
   }
 }

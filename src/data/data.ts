@@ -16,9 +16,15 @@ export interface Project {
   highlights: string[];
   technologies: string[];
   github?: string;
+  /** A live demo or deployed app. */
+  demo?: string;
   screenshot?: string;
   /** Short name shown in the window chrome above the screenshot. */
   slug: string;
+  /** Built with a team: the list reads as the product's features, not "what I built". */
+  team?: boolean;
+  /** Route of the project's own case-study page. */
+  caseStudy?: string;
 }
 
 export interface Certification {
@@ -127,12 +133,22 @@ export const getProjects = (t: Translate): Project[] => {
     Pick<Project, 'title' | 'type' | 'role' | 'context' | 'summary' | 'highlights'>
   >;
 
-  const details: Array<Pick<Project, 'technologies' | 'github' | 'screenshot' | 'slug'>> = [
+  const details: Array<
+    Pick<Project, 'technologies' | 'github' | 'demo' | 'screenshot' | 'slug' | 'team' | 'caseStudy'>
+  > = [
     {
       slug: 'iron-erp',
       technologies: ['NestJS', 'Node.js', 'Prisma', 'PostgreSQL', 'React', 'TypeScript'],
       github: contactInfo.github,
       screenshot: '/img/iron-erp.webp',
+    },
+    {
+      slug: 'iron-school',
+      technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'React Native', 'TypeScript'],
+      demo: 'https://iron-school.demo.moonify-tech.com/',
+      screenshot: '/img/iron-school-cover.webp',
+      team: true,
+      caseStudy: '/projects/iron-school/',
     },
     {
       slug: 'talent-cloud',
@@ -157,8 +173,7 @@ export const getProjects = (t: Translate): Project[] => {
   return items.map((item, index) => ({ ...item, ...details[index] }));
 };
 
-export const getEducation = (t: Translate): EducationItem[] =>
-  t('Education.items') as EducationItem[];
+export const getEducation = (t: Translate): EducationItem[] => t('Education.items') as EducationItem[];
 
 export const getCertifications = (t: Translate): Certification[] => {
   const items = t('Certifications.items') as Array<{
